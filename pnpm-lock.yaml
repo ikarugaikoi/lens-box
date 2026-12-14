@@ -102,11 +102,11 @@ importers:
   package/psychology-style-lens:
     dependencies:
       '@lsby/ai-agent':
-        specifier: ^0.1.3
-        version: 0.1.3
+        specifier: ^0.2.1
+        version: 0.2.1
       openai:
-        specifier: ^4.104.0
-        version: 4.104.0(zod@3.25.76)
+        specifier: ^5.23.2
+        version: 5.23.2(zod@3.25.76)
       zod:
         specifier: ^3.24.2
         version: 3.25.76
@@ -428,6 +428,16 @@ packages:
     resolution: {integrity: sha512-AfsX7/RvEwxdf5GdWqUt0fSQsjtwl6sNwLSmcac0EeVpOk8udn71TmcKpVLhdCGKI/V/dvxJoa5+ge/K2y8PTw==}
     engines: {node: '>=20'}
 
+  '@lsby/ai-agent@0.2.1':
+    resolution: {integrity: sha512-iQXw9vhtFngrnIJau1JHzbTMmfBZclchAh+oXIxd3YuTkjVV1hTDoP+LJBUCVev5Vp37yJb1nx9eBmxHLRtZcQ==}
+    engines: {node: '>=20'}
+
+  '@lsby/ai-call@0.1.1':
+    resolution: {integrity: sha512-mRgpONxQYhujsZ8LsDi7KsPYKiJhRu1UgTbLStpYsm6p58eTKWIakbeh+R2+Z4yiIGCgw9XuYsdzv4yZTmxOrw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      openai: ^5.23.2
+
   '@lsby/eslint-config@0.5.6':
     resolution: {integrity: sha512-Z22ayQlJikGoHvM/uOW9SyvqO+NFg/phg6UPTfeHDDS3LTUQ+mEscH1J2E1SlOUS1GAe/dZ/ixNVE4s1OhMM9Q==}
     peerDependencies:
@@ -486,28 +496,24 @@ packages:
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@node-rs/jieba-linux-arm64-musl@2.0.4':
     resolution: {integrity: sha512-PyIXG7eyScZ1jN7ZqMS7XE2qei1PVQd3AnvdYwgTaUawkQxNQGeCOGARuzXYxqpYV+ipg5zju+VJ23j3ucE0RQ==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@node-rs/jieba-linux-x64-gnu@2.0.4':
     resolution: {integrity: sha512-VjetEm7IoerpyhIaASJg2HcADFZ+mTEBc18ciKqCt15Wdu1Tmv44vF0XUHKYBH0Q7U3LhoXXswTgjb/pcH3K+Q==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@node-rs/jieba-linux-x64-musl@2.0.4':
     resolution: {integrity: sha512-WK9gU+lMq0wAuaDcFaqbr03Rv4/tNb9hFwfG3mYI96uG5TdVK2DBuRKzoPHP7XVz6iEmOu98lfhmL2/1Y0/DAw==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@node-rs/jieba-win32-arm64-msvc@2.0.4':
     resolution: {integrity: sha512-tcRW2cMHjYFfDPqG/St59ZoaR34CyLQJ5I4NGhZIfVhbYftJWnjvGPZBFdbudjgRCJ1in6rOZalDNGDex9+DHA==}
@@ -1083,6 +1089,18 @@ packages:
       zod:
         optional: true
 
+  openai@5.23.2:
+    resolution: {integrity: sha512-MQBzmTulj+MM5O8SKEk/gL8a7s5mktS9zUtAkU257WjvobGc9nKcBuVwjyEEcb9SI8a8Y2G/mzn3vm9n1Jlleg==}
+    hasBin: true
+    peerDependencies:
+      ws: ^8.18.0
+      zod: ^3.23.8
+    peerDependenciesMeta:
+      ws:
+        optional: true
+      zod:
+        optional: true
+
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
     engines: {node: '>= 0.8.0'}
@@ -1517,6 +1535,22 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - ws
+
+  '@lsby/ai-agent@0.2.1':
+    dependencies:
+      '@lsby/ai-call': 0.1.1(openai@5.23.2(zod@3.25.76))
+      jsonrepair: 3.15.0
+      openai: 5.23.2(zod@3.25.76)
+      zod: 3.25.76
+      zod-to-json-schema: 3.24.6(zod@3.25.76)
+    transitivePeerDependencies:
+      - ws
+
+  '@lsby/ai-call@0.1.1(openai@5.23.2(zod@3.25.76))':
+    dependencies:
+      jsonrepair: 3.15.0
+      openai: 5.23.2(zod@3.25.76)
+      zod: 3.25.76
 
   '@lsby/eslint-config@0.5.6(@lsby/eslint-plugin@0.2.1(eslint@9.39.5))(@types/eslint@9.6.1)(eslint-config-prettier@10.1.8(eslint@9.39.5))(eslint-plugin-jsdoc@62.9.0(eslint@9.39.5))(eslint-plugin-sort-class-members@1.22.1(eslint@9.39.5))(eslint@9.39.5)(typescript-eslint@8.73.0(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
@@ -2172,6 +2206,10 @@ snapshots:
       zod: 3.25.76
     transitivePeerDependencies:
       - encoding
+
+  openai@5.23.2(zod@3.25.76):
+    optionalDependencies:
+      zod: 3.25.76
 
   optionator@0.9.4:
     dependencies:

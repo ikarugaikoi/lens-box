@@ -1,10 +1,9 @@
 import { UndirectedGraph } from 'graphology'
-import { createRequire } from 'node:module'
+import 社区发现导入 from 'graphology-communities-louvain'
 import { z } from 'zod'
 import { 概念共现图快照, 概念共现图快照Schema, 概念共现边, 概念权重 } from '../schema.js'
 import { 语义单元 } from './unit.js'
 
-let require = createRequire(import.meta.url)
 let 社区映射Schema = z.record(z.string(), z.number())
 
 /**
@@ -197,7 +196,7 @@ export class 概念共现图 {
       return []
     }
 
-    let 原始社区发现: unknown = require('graphology-communities-louvain')
+    let 原始社区发现: unknown = 社区发现导入
     if (typeof 原始社区发现 !== 'function') {
       throw new Error('加载 graphology-communities-louvain 失败')
     }

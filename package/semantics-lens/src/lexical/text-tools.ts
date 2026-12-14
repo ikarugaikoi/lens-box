@@ -1,15 +1,9 @@
 import { Jieba } from '@node-rs/jieba'
 import { dict } from '@node-rs/jieba/dict.js'
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { z } from 'zod'
-
-let require = createRequire(import.meta.url)
-let 中文停用词路径 = require.resolve('stopwords-zh')
-let 中文停用词列表 = z.array(z.string()).parse(JSON.parse(readFileSync(中文停用词路径, 'utf8')))
+import { 中文停用词列表 } from './stopwords-zh.js'
 
 /**
- * 基于 `stopwords-zh` 加载的默认中文停用词集合（全小写归一化）。
+ * 基于内置中文停用词表加载的默认中文停用词集合（全小写归一化）。
  */
 export let 默认中文停用词集合: ReadonlySet<string> = new Set(中文停用词列表.map((词) => 词.trim().toLowerCase()))
 
